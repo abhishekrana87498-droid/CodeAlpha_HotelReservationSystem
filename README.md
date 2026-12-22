@@ -1,23 +1,23 @@
 # CodeAlpha Hotel Reservation System
-A Java Swing desktop app built during my CodeAlpha Java Programming Internship.
 
-## Features
-- Search rooms by date and category (Standard, Deluxe, Suite)
-- Date-overlap checks that prevent double booking
-- Simulated card (Luhn check), UPI and pay-at-hotel payments
-- Cancel reservations; view and save receipts
-- Live dashboard cards, sortable and filterable tables, light/dark theme
-- CSV persistence in `data/bookings.csv`
+Role-based, offline-first Java 17 Swing + FlatLaf desktop application backed by SQLite (`data/hotel.db`).
 
-## Tech Stack
-Java 17, Swing, FlatLaf, Maven, MVC
+## Windows Build & Run (`cmd.exe` + `lib/`)
 
-## Run
-```bash
-mvn clean package
-java -jar target/hotel-reservation-1.0.0.jar
+### Compile & Run
+```bat
+if not exist out mkdir out
+dir /s /b src\*.java > sources.txt
+javac -encoding UTF-8 --release 17 -cp "lib\*" -d out @sources.txt
+java -cp "out;lib\*" com.codealpha.hotel.Main
 ```
-Test card: `4111111111111111` (never enter a real card).
 
-## Screenshots
-Add screenshots of the booking screen, receipt and dark mode here.
+### Run Automated Tests
+```bat
+if not exist out-test mkdir out-test
+dir /s /b test\*.java > test-sources.txt
+javac -encoding UTF-8 --release 17 -cp "out;lib\*" -d out-test @test-sources.txt
+java -cp "out-test;out;lib\*" com.codealpha.hotel.TestRunner
+```
+
+See `MANUAL_TEST_CHECKLIST.md` for end-to-end verification steps.
